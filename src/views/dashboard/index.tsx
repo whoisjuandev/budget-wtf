@@ -1,10 +1,14 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
+import { PlusIcon, WalletIcon } from 'lucide-react'
 import { Line, LineChart, XAxis, YAxis, CartesianGrid } from 'recharts'
 
+import { AddPaymentDialog } from '@/components/payments/AddPaymentDialog'
+import { AddEntryDialog } from '@/components/transactions/AddEntryDialog'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import { CircularProgress } from '@/components/ui/circular-progress'
@@ -27,6 +31,8 @@ const trendConfig = {
 export default function DashboardView({ debts, payments, transactions }: DashboardViewProps) {
   const currentYear = new Date().getFullYear()
   const currentMonth = new Date().getMonth() + 1
+  const [addOpen, setAddOpen] = useState(false)
+  const [payOpen, setPayOpen] = useState(false)
 
   const { totalRemaining, totalOriginal, totalPaid } = useMemo(() => {
     const views = debts.map(d =>
@@ -75,6 +81,21 @@ export default function DashboardView({ debts, payments, transactions }: Dashboa
 
   return (
     <div className='grid gap-6'>
+      <div className='flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between'>
+        <div>
+          <h2 className='text-xl font-semibold'>Panel</h2>
+          <p className='text-muted-foreground text-sm'>Tu panorama hacia el verde</p>
+        </div>
+        <div className='flex items-center gap-2'>
+          <Button variant='outline' onClick={() => setPayOpen(true)}>
+            <WalletIcon className='size-4' /> Registrar pago
+          </Button>
+          <Button onClick={() => setAddOpen(true)}>
+            <PlusIcon className='size-4' /> Agregar movimiento
+          </Button>
+        </div>
+      </div>
+
       {/* Hero: path to green */}
       <Card className='ring-border/60 overflow-hidden ring-1'>
         <CardContent className='grid gap-6 p-6 lg:grid-cols-[auto_1fr] lg:items-center'>
@@ -193,6 +214,9 @@ export default function DashboardView({ debts, payments, transactions }: Dashboa
           </CardContent>
         </Card>
       )}
+
+      <AddPaymentDialog open={payOpen} onOpenChange={setPayOpen} debts={debts} />
+      <AddEntryDialog open={addOpen} onOpenChange={setAddOpen} />
     </div>
   )
 }

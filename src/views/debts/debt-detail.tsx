@@ -1,9 +1,10 @@
 'use client'
 
-import { useMemo, useState, useTransition } from 'react'
+import { useMemo, useState } from 'react'
 
 import { ArrowLeftIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 
+import { AddPaymentDialog } from '@/components/payments/AddPaymentDialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -15,74 +16,16 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 import type { DebtRow, PaymentRow } from '@/lib/derived'
 import { getDebtView } from '@/lib/derived'
 import { formatMoney } from '@/lib/money'
-import { addPayment, deletePayment } from '@/server/debts'
+import { deletePayment } from '@/server/debts'
 
 interface DebtDetailViewProps {
   debt: DebtRow
   payments: PaymentRow[]
-}
-
-function AddPaymentDialog({
-  open,
-  onOpenChange,
-  debtId
-}: {
-  open: boolean
-  onOpenChange: (v: boolean) => void
-  debtId: string
-}) {
-  const [error, setError] = useState<string | null>(null)
-  const [submitting, startSubmit] = useTransition()
-
-  async function handleSubmit(formData: FormData) {
-    const res = await addPayment(null, formData)
-
-    if (res.ok) {
-      setError(null)
-      onOpenChange(false)
-    } else {
-      setError(res.error)
-    }
-  }
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Registrar pago</DialogTitle>
-          <DialogDescription>Anotá cuánto pagaste y en qué fecha.</DialogDescription>
-        </DialogHeader>
-        <form action={fd => startSubmit(() => handleSubmit(fd))} className='flex flex-col gap-4'>
-          <input type='hidden' name='debtId' value={debtId} />
-          <div className='flex flex-col gap-2'>
-            <Label htmlFor='amount'>Monto ($)</Label>
-            <Input id='amount' name='amount' type='number' step='0.01' min='0' placeholder='0,00' required />
-          </div>
-          <div className='flex flex-col gap-2'>
-            <Label htmlFor='date'>Fecha</Label>
-            <Input id='date' name='date' type='date' defaultValue={new Date().toISOString().slice(0, 10)} required />
-          </div>
-          <div className='flex flex-col gap-2'>
-            <Label htmlFor='note'>Nota (opcional)</Label>
-            <Input id='note' name='note' placeholder='Ej: transferencia, efectivo' />
-          </div>
-          {error && <p className='text-destructive text-sm'>{error}</p>}
-          <DialogFooter>
-            <Button type='submit' disabled={submitting}>
-              Registrar pago
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-  )
 }
 
 export default function DebtDetailView({ debt, payments }: DebtDetailViewProps) {
@@ -181,7 +124,7 @@ export default function DebtDetailView({ debt, payments }: DebtDetailViewProps) 
         </CardContent>
       </Card>
 
-      <AddPaymentDialog open={addOpen} onOpenChange={setAddOpen} debtId={debt.id} />
+      <AddPaymentDialog open={addOpen} onOpenChange={setAddOpen} debts={[debt]} defaultDebtId={debt.id} />
 
       <Dialog open={Boolean(deleteTarget)} onOpenChange={v => !v && setDeleteTarget(null)}>
         <DialogContent>

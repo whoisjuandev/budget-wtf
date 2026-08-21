@@ -242,8 +242,13 @@ export default function DebtsView({ debts, payments }: DebtsViewProps) {
         </Card>
       )}
 
-      <DebtFormDialog open={createOpen} onOpenChange={setCreateOpen} />
-      <DebtFormDialog open={Boolean(editDebt)} onOpenChange={v => !v && setEditDebt(null)} debt={editDebt} />
+      <DebtFormDialog key='create' open={createOpen} onOpenChange={setCreateOpen} />
+      <DebtFormDialog
+        key={editDebt?.id ?? 'edit'}
+        open={Boolean(editDebt)}
+        onOpenChange={v => !v && setEditDebt(null)}
+        debt={editDebt}
+      />
 
       <Dialog open={Boolean(deleteTarget)} onOpenChange={v => !v && setDeleteTarget(null)}>
         <DialogContent>

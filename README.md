@@ -2,11 +2,11 @@
 
 Un dashboard personal en pareja para salir de deuda: cargás tus deudas y pagos, ves el **camino al verde** (deuda total → $0), y un **resumen mensual** de ingresos vs egresos para saber cuánta plata te queda disponible para atacar las deudas.
 
-Construido con **Next.js 16 (App Router) + shadcn/ui + Tailwind v4**, apilado sobre el template AdminCN. Los datos viven en **Cloudflare D1** (en producción) o en un **SQLite local** (desarrollo, sin configuración).
+Construido con **Next.js 16 (App Router) + shadcn/ui + Tailwind v4**. Los datos viven en **Cloudflare D1** (en producción) o en un **SQLite local** (desarrollo, sin configuración).
 
 ## Stack
 
-- Next.js 16 · React 19 · TypeScript · Tailwind v4 · shadcn/ui (shell AdminCN)
+- Next.js 16 · React 19 · TypeScript · Tailwind v4 · shadcn/ui
 - Cloudflare D1 (serverless SQLite) vía su API HTTP
 - pnpm
 

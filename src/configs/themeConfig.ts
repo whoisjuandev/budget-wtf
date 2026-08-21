@@ -1,6 +1,6 @@
 const themeConfig = {
-  templateName: 'AdminCN',
-  homePageUrl: '/dashboard/orders'
+  templateName: 'Budget WTF',
+  homePageUrl: '/dashboard'
 } as const
 
 export default themeConfig
